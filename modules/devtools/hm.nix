@@ -15,6 +15,7 @@ in
     jq
     gcc
     skopeo
+    tmux
 
     (writeShellScriptBin "showsrc" "cat $(which $1)")
 
