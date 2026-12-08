@@ -42,12 +42,16 @@ let
     runtimeInputs = [
       pkgs.gawk
       pkgs.iproute2
+      pkgs.networkmanager
     ];
     text = ''
       echo "NixOS rescue stick, built from ${revision}"
       echo
       cat ${./cheatsheet.txt}
       echo
+
+      # The console logs in before NetworkManager has an address from DHCP.
+      nm-online --wait-for-startup --quiet --timeout 15 || true
 
       mapfile -t addresses < <(ip -4 -br address show scope global | awk '{ sub(/\/.*/, "", $3); print "nixos@" $3 }')
       if ((''${#addresses[@]})); then
