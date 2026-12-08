@@ -49,7 +49,8 @@ fi
 
 mountLabel NIXROOT "$mountPoint"
 mountLabel NIXBOOT "$mountPoint/boot" -o umask=077
-[[ -e $mountPoint/nix/var/nix/profiles/system ]] || die "NIXROOT holds no NixOS system"
+# -L, not -e: the link points into NIXROOT's own store, so it dangles from the ISO.
+[[ -L $mountPoint/nix/var/nix/profiles/system ]] || die "NIXROOT holds no NixOS system"
 
 # Copied from nixos-install's bootloader step. Binding the root back to
 # $mountPoint inside the chroot keeps absolute paths that the bootloader install
