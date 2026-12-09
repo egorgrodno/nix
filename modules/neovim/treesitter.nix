@@ -13,6 +13,8 @@ vimPlugins.nvim-treesitter.withPlugins (
     javascript
     json
     lua
+    markdown
+    markdown_inline
     nix
     rust
     scss

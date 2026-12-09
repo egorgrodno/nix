@@ -30,6 +30,7 @@
     use { 'nvim-telescope/telescope-ui-select.nvim', requires = 'nvim-telescope/telescope.nvim' }
     use { 'aznhe21/actions-preview.nvim', requires = 'nvim-telescope/telescope.nvim' }
     use 'smoka7/hop.nvim'
+    use 'MeanderingProgrammer/render-markdown.nvim'
   end)
 
   --------------------------------------------------------------------------------
@@ -961,6 +962,14 @@
     telescope = require('telescope.themes').get_dropdown {},
     highlight_command = { require('actions-preview.highlight').delta() },
   }
+
+  --------------------------------------------------------------------------------
+  -- Render Markdown
+  --------------------------------------------------------------------------------
+
+  -- Its default render_modes are normal, command and terminal, so insert and
+  -- visual show the raw text.
+  require('render-markdown').setup {}
 
   --------------------------------------------------------------------------------
   -- Comment

@@ -42,6 +42,7 @@ let
       telescope-ui-select-nvim
       actions-preview-nvim
       hop-nvim
+      render-markdown-nvim
       (import ./treesitter.nix vimPlugins)
     ];
     luaRcContent = import ./lua-config.nix;
