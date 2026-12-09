@@ -1,3 +1,6 @@
+let
+  theme = import ../../lib/theme.nix;
+in
 ''
   -- standalone.nix loads these from nixpkgs for the rescue stick, which has no
   -- network to sync them over: keep the two lists in step.
@@ -750,8 +753,14 @@
 
   -- Over onenord's own groups, so after each of its loads.
   local function onenord_overrides()
-    vim.api.nvim_set_hl(0, 'Normal', { bg = 'none' })
-    vim.api.nvim_set_hl(0, 'NormalFloat', { bg = 'none' })
+    -- kitty's colors on the desktop hosts, from the same palette, so a terminal
+    -- that isn't themed, such as Ubuntu's, still gets them.
+    local base = vim.o.background == 'light'
+      and { fg = '${theme.light.foreground.main}', bg = '${theme.light.background.main}' }
+      or { fg = '${theme.dark.foreground.main}', bg = '${theme.dark.background.main}' }
+    for _, group in ipairs({ 'Normal', 'NormalNC', 'NormalFloat' }) do
+      vim.api.nvim_set_hl(0, group, base)
+    end
     local palette = require('onenord.colors').load()
     vim.api.nvim_set_hl(0, 'FloatBorder', { fg = palette.light_gray, bg = 'none' })
     vim.api.nvim_set_hl(0, 'FloatTitle', { fg = palette.blue, bg = 'none', bold = true })
