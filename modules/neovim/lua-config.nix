@@ -761,6 +761,8 @@ in
     for _, group in ipairs({ 'Normal', 'NormalNC', 'NormalFloat' }) do
       vim.api.nvim_set_hl(0, group, base)
     end
+    -- Off ColorColumn, which Goyo blanks to hide the column.
+    vim.api.nvim_set_hl(0, 'RenderMarkdownCode', { link = 'CursorColumn' })
     local palette = require('onenord.colors').load()
     vim.api.nvim_set_hl(0, 'FloatBorder', { fg = palette.light_gray, bg = 'none' })
     vim.api.nvim_set_hl(0, 'FloatTitle', { fg = palette.blue, bg = 'none', bold = true })
@@ -768,6 +770,32 @@ in
 
   onenord_overrides()
   vim.api.nvim_create_autocmd('ColorScheme', { callback = onenord_overrides })
+
+  --------------------------------------------------------------------------------
+  -- Goyo
+  --------------------------------------------------------------------------------
+
+  vim.g.goyo_height = '98%'
+
+  -- Goyo blanks its windows' statuslines but not lualine's, which redraws them.
+  -- lualine's hide restores laststatus and each statusline to their values from
+  -- before lualine, undoing Goyo's own blanking, so that is redone here.
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'GoyoEnter',
+    callback = function()
+      require('lualine').hide({ place = { 'statusline' } })
+      vim.o.laststatus = 0
+      for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        vim.wo[win].statusline = ' '
+      end
+    end,
+  })
+  vim.api.nvim_create_autocmd('User', {
+    pattern = 'GoyoLeave',
+    callback = function()
+      require('lualine').hide({ place = { 'statusline' }, unhide = true })
+    end,
+  })
 
   --------------------------------------------------------------------------------
   -- GitSigns staged highlights
